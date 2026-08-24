@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12-Week Transformation — Landing Page</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root{
+    --bg:#0E0F12;
+    --bg-raise:#17191E;
+    --line:#2A2E36;
+    --bone:#ECEEF1;
+    --bone-dim:#9096A1;
+    --gold:#D9A441;
+    --gold-lite:#EBB94F;
+    --gold-deep:#9C7220;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--bg); color:var(--bone);
+    font-family:'Inter',sans-serif; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:0 24px;}
+  h1,h2,h3{font-family:'Oswald',sans-serif; text-transform:uppercase; line-height:1.02; letter-spacing:.01em;}
+
+  /* ---- 1. HERO ---- */
+  .hero{text-align:center; padding:70px 0 44px;}
+  .eyebrow{
+    display:inline-block; font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--gold); border:1px solid var(--gold-deep); border-radius:100px;
+    padding:6px 16px; margin-bottom:24px; font-weight:600;
+  }
+  .hero h1{font-size:52px; font-weight:700; margin-bottom:18px;}
+  .hero h1 span{color:var(--gold);}
+  .hero .sub{font-size:19px; color:var(--bone-dim); max-width:52ch; margin:0 auto 30px;}
+
+  .cta{
+    display:inline-block; background:var(--gold); color:#12100a;
+    font-family:'Oswald',sans-serif; font-weight:700; text-transform:uppercase;
+    letter-spacing:.03em; font-size:17px; text-decoration:none;
+    padding:17px 40px; border-radius:9px; transition:background .18s, transform .12s;
+  }
+  .cta:hover{background:var(--gold-lite);}
+  .cta:active{transform:scale(.98);}
+  .cta-note{display:block; font-size:13px; color:var(--bone-dim); margin-top:12px;}
+
+  /* ---- 2. VIDEO ---- */
+  .video-wrap{margin:8px 0 20px;}
+  .video{
+    position:relative; width:100%; aspect-ratio:16/9;
+    background:var(--bg-raise); border:1px solid var(--line); border-radius:14px;
+    display:flex; align-items:center; justify-content:center; overflow:hidden;
+  }
+  .video .play{
+    width:78px; height:78px; border-radius:50%; background:var(--gold);
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+    transition:transform .18s;
+  }
+  .video .play:hover{transform:scale(1.08);}
+  .video .play::after{
+    content:""; margin-left:5px; border-style:solid;
+    border-width:15px 0 15px 26px; border-color:transparent transparent transparent #12100a;
+  }
+  .video .label{position:absolute; bottom:16px; font-size:12px; color:var(--bone-dim); letter-spacing:.08em;}
+
+  /* dividers / sections */
+  section{padding:44px 0; border-top:1px solid var(--line);}
+  .section-tag{
+    font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:13px;
+    letter-spacing:.16em; color:var(--gold); margin-bottom:14px;
+  }
+  h2{font-size:34px; font-weight:600; margin-bottom:20px;}
+  p.body{font-size:17px; color:#cfd2d8; margin-bottom:16px;}
+  p.body.dim{color:var(--bone-dim);}
+
+  /* pain list */
+  .pain{list-style:none; display:flex; flex-direction:column; gap:14px; margin:8px 0;}
+  .pain li{
+    background:var(--bg-raise); border:1px solid var(--line); border-radius:10px;
+    padding:16px 18px; font-size:16px; padding-left:46px; position:relative;
+  }
+  .pain li::before{
+    content:"✕"; position:absolute; left:18px; color:var(--gold); font-weight:700;
+  }
+
+  /* proof / testimonial */
+  .quote{
+    background:var(--bg-raise); border:1px solid var(--line); border-left:3px solid var(--gold);
+    border-radius:10px; padding:26px 28px; margin:18px 0;
+  }
+  .quote p{font-size:18px; font-style:italic; color:#e4e6ea; margin-bottom:14px;}
+  .quote .who{font-size:14px; color:var(--gold); font-weight:600; letter-spacing:.04em; font-style:normal;}
+  .stat-row{display:flex; gap:14px; flex-wrap:wrap; margin-top:22px;}
+  .stat{
+    flex:1; min-width:150px; background:var(--bg-raise); border:1px solid var(--line);
+    border-radius:10px; padding:20px; text-align:center;
+  }
+  .stat .n{font-family:'Oswald',sans-serif; font-weight:700; font-size:32px; color:var(--gold);}
+  .stat .l{font-size:13px; color:var(--bone-dim); text-transform:uppercase; letter-spacing:.08em; margin-top:4px;}
+
+  /* offer stack */
+  .stack{list-style:none; display:flex; flex-direction:column; gap:12px; margin:8px 0 20px;}
+  .stack li{
+    background:var(--bg-raise); border:1px solid var(--line); border-radius:10px;
+    padding:18px 20px 18px 52px; position:relative; font-size:16px;
+  }
+  .stack li::before{
+    content:"✓"; position:absolute; left:20px; top:18px; color:var(--gold); font-weight:700; font-size:18px;
+  }
+  .stack li b{color:var(--bone); font-weight:700;}
+
+  /* FAQ */
+  .faq{display:flex; flex-direction:column; gap:12px;}
+  .faq-item{background:var(--bg-raise); border:1px solid var(--line); border-radius:10px; padding:18px 20px;}
+  .faq-item .q{font-family:'Oswald',sans-serif; font-weight:600; text-transform:uppercase; font-size:16px; letter-spacing:.02em; margin-bottom:8px; color:var(--bone);}
+  .faq-item .a{font-size:15px; color:var(--bone-dim);}
+
+  /* final CTA */
+  .final{text-align:center; padding:56px 0 40px;}
+  .final h2{font-size:38px; margin-bottom:16px;}
+  .final p{font-size:18px; color:var(--bone-dim); max-width:46ch; margin:0 auto 28px;}
+
+  footer{text-align:center; padding:30px 0; border-top:1px solid var(--line); color:#5b606b; font-size:12px;}
+
+  @media (max-width:560px){
+    .hero{padding:48px 0 32px;}
+    .hero h1{font-size:36px;}
+    .hero .sub{font-size:17px;}
+    h2{font-size:27px;}
+    .final h2{font-size:29px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 1. HERO: headline + promise + first CTA -->
+  <header class="hero">
+    <span class="eyebrow">Application Only · 12-Week Transformation</span>
+    <h1>Build the body you've been <span>promising yourself</span>.</h1>
+    <p class="sub">A 12-week coaching system for people who are done training hard with nothing to show for it — built around your body, your life, and your goals.</p>
+    <a class="cta" href="#apply">Apply Now →</a>
+    <span class="cta-note">Takes 2 minutes · Limited spots each month</span>
+  </header>
+
+  <!-- 2. VSL VIDEO -->
+  <div class="video-wrap">
+    <div class="video">
+      <div class="play" onclick="alert('Replace this with your embedded VSL video')"></div>
+      <span class="label">▶  WATCH: How Kian transformed in [4] months</span>
+    </div>
+  </div>
+
+  <!-- 3. THE PROBLEM (buying motives / agitation) -->
+  <section>
+    <div class="section-tag">Why you're still stuck</div>
+    <h2>It's not you. It's the approach.</h2>
+    <p class="body">If you've been training for months — maybe years — and your body still looks the same, it's almost never effort. It's one of these:</p>
+    <ul class="pain">
+      <li>You're training hard but with <b>no clear plan</b> — just random workouts.</li>
+      <li>Your <b>nutrition</b> is a guessing game — starving, then starting over Monday.</li>
+      <li>You're doing it <b>completely alone</b> — no one adjusting when it stops working.</li>
+    </ul>
+    <p class="body dim">And the cost isn't just the body. It's the confidence, the energy, and finally liking the person in the mirror.</p>
+  </section>
+
+  <!-- 4. STORY / CREDIBILITY -->
+  <section>
+    <div class="section-tag">Who's coaching you</div>
+    <h2>I was the skinny kid who wanted more.</h2>
+    <p class="body">I grew up looking up to the transformations that made me want to change — and thinking, why can't that be me? So I gave it everything: [10] years of training, failing, and learning what actually works.</p>
+    <p class="body">I made every mistake so you don't have to. Now I've compressed a decade of trial-and-error into a system that gets you there without the years of guesswork.</p>
+  </section>
+
+  <!-- 5. PROOF -->
+  <section>
+    <div class="section-tag">Real results</div>
+    <h2>Meet Kian.</h2>
+    <div class="quote">
+      <p>"When I started I was unhealthy and honestly in a dark place. In [4] months I built a physique I'm proud of — but more than that, I got myself back."</p>
+      <span class="who">— Kian, [12-week / 4-month] transformation</span>
+    </div>
+    <p class="body dim">[Add 1–2 more real client stories here — name, before, after, timeframe. Only real ones.]</p>
+    <div class="stat-row">
+      <div class="stat"><div class="n">[10] yrs</div><div class="l">Coaching experience</div></div>
+      <div class="stat"><div class="n">12 wks</div><div class="l">To transform</div></div>
+      <div class="stat"><div class="n">[X]+</div><div class="l">People coached</div></div>
+    </div>
+  </section>
+
+  <!-- 6. THE OFFER STACK -->
+  <section>
+    <div class="section-tag">What you get</div>
+    <h2>The 12-Week Transformation</h2>
+    <ul class="stack">
+      <li><b>A training plan built around YOU</b> — your body, your schedule, your equipment. Not a generic template.</li>
+      <li><b>A nutrition system you can live with</b> — eat foods you love, no crash dieting, built to last.</li>
+      <li><b>1-on-1 coaching & weekly check-ins</b> — we review and adjust every week, so you're never guessing.</li>
+      <li><b>Direct access to your coach</b> — someone in your corner when motivation dips and life gets busy.</li>
+      <li><b>The education to keep it</b> — you'll understand the why, so you're never reliant on a coach again.</li>
+    </ul>
+    <p class="body dim">[State the investment here — naming it filters out the unqualified before the call.]</p>
+    <div style="text-align:center; margin-top:24px;">
+      <a class="cta" href="#apply">Apply Now →</a>
+    </div>
+  </section>
+
+  <!-- 7. FAQ / OBJECTIONS -->
+  <section>
+    <div class="section-tag">Before you apply</div>
+    <h2>Common questions</h2>
+    <div class="faq">
+      <div class="faq-item">
+        <div class="q">I've tried before and it didn't work.</div>
+        <div class="a">Because you tried alone, with a plan that wasn't built for you. Here it adjusts to your results every week.</div>
+      </div>
+      <div class="faq-item">
+        <div class="q">I don't have much time.</div>
+        <div class="a">You don't need to live in the gym — [just 3 sessions a week that fit your life]. Built for real schedules.</div>
+      </div>
+      <div class="faq-item">
+        <div class="q">Is this a crash diet?</div>
+        <div class="a">No. It's built to be sustainable — you keep eating foods you love and keep the results long after 12 weeks.</div>
+      </div>
+      <div class="faq-item">
+        <div class="q">What happens when it ends?</div>
+        <div class="a">You walk away educated and independent. The whole point is that the results stick for life.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FINAL CTA -->
+  <section class="final" id="apply">
+    <h2>Ready to build the body you've been picturing?</h2>
+    <p>Fill out the short application. If it's a fit, you'll book a call right there — no pressure, just a conversation.</p>
+    <a class="cta" href="[YOUR-APPLICATION-FORM-LINK]">Apply Now →</a>
+    <span class="cta-note">Takes 2 minutes · Limited spots each month</span>
+  </section>
+
+  <footer>
+    © [Coach Name] · This is a coaching application, not a guarantee of results. Individual results vary.
+  </footer>
+
+</div>
+</body>
+</html>
